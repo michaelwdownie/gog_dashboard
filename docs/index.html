@@ -6,397 +6,426 @@
 <title>Gadget On Gaming — Weekly Performance Report</title>
 <style>
   :root{
-    --bg:#0e1116; --panel:#161b22; --panel2:#1c2330; --line:#2a313c;
-    --ink:#e6edf3; --muted:#9aa7b4; --dim:#6e7b8a;
-    --accent:#58a6ff; --good:#3fb950; --warn:#d29922; --bad:#f85149;
-    --chip:#21262d;
+    --bg:#0c0e14; --panel:#151926; --panel2:#1b2030; --line:#262c40;
+    --ink:#e7ebf5; --mut:#9aa4bf; --dim:#6b7694;
+    --acc:#7c5cff; --acc2:#36d0c4; --win:#3ad29f; --warn:#ffb545; --bad:#ff6b7a;
+    --chip:#222841;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
-  header h1{font-size:26px;margin:0 0 4px}
-  header .sub{color:var(--muted);font-size:14px}
-  .updated{display:inline-block;margin-top:10px;background:var(--chip);border:1px solid var(--line);
-    color:var(--muted);padding:5px 12px;border-radius:999px;font-size:13px}
-  h2{font-size:19px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  h2 .n{color:var(--accent);font-weight:700;margin-right:8px}
-  h3{font-size:16px;margin:20px 0 6px}
-  p{margin:8px 0}
-  .muted{color:var(--muted)}
-  .small{font-size:13px}
-  /* snapshot */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-  .stat .v{font-size:24px;font-weight:700}
-  .stat .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
-  .note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
-    border-radius:8px;padding:14px 16px;margin:14px 0}
-  .caveat{border-left-color:var(--warn)}
-  /* cards */
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
-  .card.flag{border-left:3px solid var(--warn)}
-  .vhead{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-  .vhead img{width:220px;max-width:40vw;border-radius:8px;border:1px solid var(--line);background:var(--panel2);aspect-ratio:16/9;object-fit:cover}
-  .vmeta{flex:1;min-width:220px}
-  .vtitle{font-weight:700;font-size:15px}
-  .metrics{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-  .pill{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted)}
-  .pill b{color:var(--ink)}
-  .why{margin:8px 0;font-size:14px}
-  .sugg{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
-  .sugg .lab{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin-bottom:4px}
-  .sugg ul{margin:4px 0 0;padding-left:18px}
-  .sugg li{margin:3px 0}
-  .sugg code{background:#0b0f14;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#e6edf3;font-size:13.5px}
-  .rank{display:inline-block;background:var(--warn);color:#120d00;font-weight:700;border-radius:6px;padding:1px 8px;font-size:13px;margin-right:6px}
-  /* compare grid */
-  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
-  .cmp .col h3{margin-top:0}
-  .thumbrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .tb{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-  .tb img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--panel2)}
-  .tb .cap{padding:6px 8px;font-size:11.5px;color:var(--muted);line-height:1.35}
-  .tb .cap b{color:var(--ink)}
-  .good-b{border-left:3px solid var(--good)}
-  .bad-b{border-left:3px solid var(--bad)}
-  /* table */
-  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
-  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
-  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
-  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-  .bar{height:7px;border-radius:4px;background:var(--accent);min-width:2px}
-  .tag{font-size:11px;padding:1px 7px;border-radius:999px}
-  .t-top{background:rgba(63,185,80,.15);color:var(--good);border:1px solid rgba(63,185,80,.4)}
-  .t-mid{background:rgba(210,153,34,.15);color:var(--warn);border:1px solid rgba(210,153,34,.4)}
-  .t-low{background:rgba(248,81,73,.12);color:var(--bad);border:1px solid rgba(248,81,73,.35)}
-  ol.actions{counter-reset:a;list-style:none;padding:0}
-  ol.actions li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 54px;
-    position:relative;margin:10px 0}
-  ol.actions li::before{counter-increment:a;content:counter(a);position:absolute;left:14px;top:14px;
-    width:26px;height:26px;background:var(--accent);color:#061018;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 16px 80px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:26px}
+  .kicker{color:var(--acc2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+  h1{font-size:29px;line-height:1.15;margin:8px 0 6px;letter-spacing:-.01em}
+  h2{font-size:21px;margin:40px 0 6px;letter-spacing:-.01em}
+  h2 .n{color:var(--acc);font-variant-numeric:tabular-nums}
+  .sub{color:var(--mut);margin:0 0 16px;max-width:72ch}
+  .updated{display:inline-block;margin-top:10px;background:var(--chip);color:var(--ink);
+    border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600}
+  .updated b{color:var(--acc2)}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .card .lbl{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  .card .v{font-size:25px;font-weight:750;margin-top:4px;font-variant-numeric:tabular-nums}
+  .card .d{color:var(--mut);font-size:12px;margin-top:3px}
+
+  .note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--acc);
+    border-radius:10px;padding:14px 16px;color:var(--mut);margin:16px 0}
+  .note b{color:var(--ink)}
+  .note.warn{border-left-color:var(--warn)}
+  .note.caveat{border-left-color:var(--acc2)}
+
+  .refresh{display:grid;gap:14px;margin-top:6px}
+  .vid{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    display:grid;grid-template-columns:230px 1fr}
+  .vid .thumbwrap{position:relative;background:#000;min-height:130px}
+  .vid .thumbwrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .rank{position:absolute;top:8px;left:8px;background:var(--acc);color:#fff;font-weight:800;
+    font-size:12px;border-radius:7px;padding:3px 9px}
+  .vid .body{padding:15px 17px}
+  .vid .cur{color:var(--mut);font-size:12.5px;margin:0 0 2px}
+  .vid h3{margin:2px 0 8px;font-size:16.5px;line-height:1.25}
+  .metrics{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+  .pill{background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:3px 9px;
+    font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .pill.good{color:var(--win);border-color:#255}
+  .pill.flag{color:var(--warn);border-color:#4a3a1a}
+  .why{font-size:13.5px;color:var(--mut);margin:0 0 11px}
+  .why b{color:var(--ink)}
+  .fix{border-top:1px solid var(--line);padding-top:10px;font-size:13.5px}
+  .fix .h{color:var(--acc2);font-weight:700;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+  .alt{display:block;margin:4px 0;padding-left:16px;position:relative}
+  .alt:before{content:"›";position:absolute;left:0;color:var(--acc)}
+  .alt code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink);font-size:13px}
+  .thumbfix{margin-top:9px;color:var(--mut)}
+  .thumbfix b{color:var(--ink)}
+
+  table.pat{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  table.pat th,table.pat td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.pat th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+  .tag-win{color:var(--win);font-weight:700}
+  .tag-bad{color:var(--bad);font-weight:700}
+  table.pat code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px}
+
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .cmp h4{margin:0 0 10px;font-size:14px}
+  .cmp h4.w{color:var(--win)} .cmp h4.l{color:var(--bad)}
+  .grid-th{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .th{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .th img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+  .th .cap{padding:7px 9px;font-size:11.5px;color:var(--mut);line-height:1.3}
+  .th .cap b{color:var(--ink);display:block;font-size:12px;margin-bottom:1px}
+  .th .cap .m{color:var(--dim);font-variant-numeric:tabular-nums}
+
+  ol.actions{counter-reset:a;list-style:none;padding:0;margin:8px 0 0}
+  ol.actions li{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px 14px 52px;position:relative;margin-bottom:10px}
+  ol.actions li:before{counter-increment:a;content:counter(a);position:absolute;left:14px;top:14px;
+    width:26px;height:26px;border-radius:8px;background:var(--acc);color:#fff;font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+  ol.actions li.p1:before{background:var(--bad)}
+  ol.actions li.p2:before{background:var(--warn);color:#201500}
   ol.actions b{color:var(--ink)}
-  .pri{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--warn);font-weight:700}
-  footer{margin-top:50px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
-  @media(max-width:720px){
-    .stats{grid-template-columns:repeat(2,1fr)}
+  ol.actions .meta{color:var(--dim);font-size:12px;display:block;margin-top:3px}
+
+  footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px}
+  a{color:var(--acc2)}
+  @media (max-width:720px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .vid{grid-template-columns:1fr}
+    .vid .thumbwrap{min-height:0;aspect-ratio:16/9}
     .cmp{grid-template-columns:1fr}
-    .vhead img{width:100%;max-width:none}
+    h1{font-size:24px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header>
-  <h1>Gadget On Gaming — Weekly Performance Report</h1>
-  <div class="sub">Long-form video essays, reviews &amp; discussions on video games · <a href="https://www.youtube.com/@GadgetOnGaming" target="_blank" rel="noopener">@GadgetOnGaming</a></div>
-  <div class="updated">Last updated: <strong>2026-11-16 07:15 UTC</strong> · auto-regenerated weekly</div>
+<header class="top">
+  <div class="kicker">Weekly Performance Report · Public-signal analysis</div>
+  <h1>Gadget On Gaming — Channel Growth &amp; Discovery Audit</h1>
+  <p class="sub">A data-driven read on which older videos are being under-discovered, what title and
+  thumbnail choices actually move views on <em>this</em> channel, and exactly what to change this week.</p>
+  <span class="updated">Last updated: <b>2026-11-23 07:12 UTC</b> · regenerated in full every run</span>
 </header>
 
 <!-- 1. SNAPSHOT -->
-<h2><span class="n">1</span>Channel snapshot</h2>
-<div class="stats">
-  <div class="stat"><div class="v">9,520</div><div class="l">Subscribers</div></div>
-  <div class="stat"><div class="v">715,583</div><div class="l">Total views</div></div>
-  <div class="stat"><div class="v">35</div><div class="l">Public videos</div></div>
-  <div class="stat"><div class="v">~3.3</div><div class="l">Median views/day</div></div>
+<h2>1 · Channel snapshot</h2>
+<div class="cards">
+  <div class="card"><div class="lbl">Subscribers</div><div class="v">9,540</div><div class="d">niche but engaged</div></div>
+  <div class="card"><div class="lbl">Total views</div><div class="v">723,457</div><div class="d">across 35 uploads</div></div>
+  <div class="card"><div class="lbl">Videos</div><div class="v">35</div><div class="d">20 essays · 15 shorts</div></div>
+  <div class="card"><div class="lbl">Median essay</div><div class="v">1,621</div><div class="d">views · 8.2 views/day</div></div>
 </div>
-<div class="note">
-  <p><b>Read on the trend:</b> The channel is on a genuine upswing, but almost entirely on the back of one breakout.
-  <b>&ldquo;Killing Nazis Isn&rsquo;t Woke&rdquo; (the Wolfenstein essay, Mar 2026) alone is 540,966 views — 75.6% of every view the channel has ever earned.</b>
-  Strip it out and the other 34 videos total ~174,600 views.</p>
-  <p>The encouraging signal: the <b>baseline is rising</b>. 2026 essays land far above the 2024–25 catalog — &ldquo;You Are The Deep State / Zero Parades&rdquo; is pulling ~158 views/day, &ldquo;Alien: Isolation&rdquo; ~52/day, vs a channel median of ~3.3/day. The craft clearly works when a video is found.</p>
-  <p>The problem is <b>discovery of the back catalog</b>: a tier of genuinely good 2024–25 essays (Armored Core VI, EVE Online, Phantom Liberty) sit at 500–4,000 views with <b>unusually high like ratios</b> (8–10%). High like-rate + low views is the classic fingerprint of <i>&ldquo;the content is good, but the title/thumbnail isn&rsquo;t earning the click.&rdquo;</i> That&rsquo;s the opportunity this report focuses on. A secondary drag: ~15 of the 35 &ldquo;videos&rdquo; are low-value status Shorts (&ldquo;script is done&rdquo;, &ldquo;coming this week&rdquo;, &ldquo;IYKYK&rdquo;) that dilute the essay brand.</p>
+<div class="note warn">
+  <b>The dominant fact:</b> a single video — <b>“Killing Nazis Isn’t Woke — The History and Politics of the
+  Wolfenstein Trilogy”</b> (Mar 2026, 547,547 views) — accounts for <b>76% of every view the channel has ever
+  earned</b>. Strip it out and the channel is a ~171k-view library of long-form essays that mostly land between
+  1,000 and 45,000 views each.
 </div>
+<p class="sub"><b>Overall trend:</b> healthy and quietly improving. The breakout proved the channel can reach a
+wide audience with a contentious, culture-forward topic. Just as important, the <em>post-breakout floor is
+rising</em>: “You Are The Deep State – Zero Parades for Dead Spies” (Sep 2026) is pulling <b>148 views/day and
+still climbing</b> — the best non-breakout rate on the channel — and “Alien: Isolation” (Jul 2026) sits at 51/day.
+Engagement is a genuine strength: the median essay converts <b>6.5% of viewers into a like or comment</b>, and
+several under-viewed videos clear 10%. That combination — strong watch-affinity, weak reach — is the signature
+of a <b>discovery problem, not a content problem</b>. That is the opportunity this report targets.</p>
 
-<!-- 2. REFRESH CANDIDATES -->
-<h2><span class="n">2</span>Older videos to prioritize for a title / thumbnail refresh</h2>
-<p class="muted small">Flagged by: published &gt;2 months ago, views/day well below the channel&rsquo;s hits, <b>but</b> a healthy like/comment ratio — i.e. people who watch clearly enjoy it, so discovery (the click) is the bottleneck, not the content. Ranked by upside.</p>
+<!-- 2. REFRESH TARGETS -->
+<h2>2 · Older videos to refresh first <span class="n">(6)</span></h2>
+<p class="sub">Each of these is <b>&gt; 2 months old</b>, sits <b>well below the channel’s typical views/day</b>, yet
+posts an <b>above-median like+comment rate</b>. Translation: the people who find them love them — the title and
+thumbnail just aren’t earning the click in search and suggested feeds. These are the highest-leverage refreshes.</p>
 
-<!-- Card 1 -->
-<div class="card flag">
-  <div class="vhead">
-    <img loading="lazy" src="https://i.ytimg.com/vi/C7zyJ_MeMdA/hqdefault.jpg" alt="The Dad Game That Replaced Trauma With Tenderness thumbnail">
-    <div class="vmeta">
-      <div class="vtitle"><span class="rank">1</span>The Dad Game That Replaced Trauma With Tenderness</div>
+<div class="refresh">
+
+  <!-- EVE -->
+  <article class="vid">
+    <div class="thumbwrap"><span class="rank">#1</span>
+      <img loading="lazy" alt="EVE Online thumbnail" src="https://i.ytimg.com/vi/u32rYV8DfuU/hqdefault.jpg"></div>
+    <div class="body">
+      <p class="cur">Current title</p>
+      <h3>Zen &amp; The Art Of Deep Space Mining || EVE Online || A Video Essay #eveonline</h3>
       <div class="metrics">
-        <span class="pill"><b>1,433</b> views</span>
-        <span class="pill"><b>9.1%</b> like ratio — highest on the channel</span>
-        <span class="pill"><b>26</b> comments</span>
-        <span class="pill">~8.4 views/day</span>
-        <span class="pill">171 days old</span>
+        <span class="pill">555 views</span><span class="pill">0.7 views/day</span>
+        <span class="pill">49 likes</span><span class="pill">16 comments</span>
+        <span class="pill good">11.7% engagement — highest on the channel</span>
       </div>
-      <div class="why"><b>Why flagged:</b> The single best-liked video on the channel, yet barely seen. The fatal flaw is in the title: <b>it never names the game.</b> The video is about Capcom&rsquo;s <b>Pragmata</b> — but &ldquo;The Dad Game&rdquo; is unsearchable, so it gets zero keyword discovery from the thousands searching &ldquo;Pragmata review / essay.&rdquo;</div>
-      <div class="sugg">
-        <div class="lab">Rewritten title — alternatives (lead with the game name)</div>
-        <ul>
-          <li><code>Pragmata Is the "Dad Game" That Ditched the Trauma — And It's Better For It</code></li>
-          <li><code>Capcom's Pragmata Reinvents the Dad Game (The Last of Us, Take Notes)</code></li>
-          <li><code>Pragmata: The Most Emotionally Mature Game Capcom Has Made in a Decade</code></li>
-        </ul>
-      </div>
-      <div class="sugg">
-        <div class="lab">Thumbnail change</div>
-        Put <b>Hugh &amp; Diana (the man + the android girl)</b> large and centered with a warm palette, add the <b>Pragmata logo</b> so it&rsquo;s instantly recognizable, and a 3-word overlay like <b>&ldquo;THE DAD GAME, PERFECTED&rdquo;</b> in a large high-contrast font. The emotional, recognizable duo is the selling point — don&rsquo;t bury it.
+      <p class="why"><b>Why flagged:</b> the channel’s most-loved essay by engagement, and almost nobody sees it.
+      The title is poetic but tells a browser nothing — the game name is buried between <code>||</code> walls, there’s
+      no stakes or hook, and a trailing <code>#eveonline</code> clutters the display. EVE is a high-search game; this
+      title forfeits all of it.</p>
+      <div class="fix">
+        <div class="h">Rewrite — lead with a human hook, surface the game</div>
+        <span class="alt"><code>EVE Online Is the Loneliest Game Ever Made — And That’s the Point</code></span>
+        <span class="alt"><code>I Fell in Love With the Most Boring Job in EVE Online</code></span>
+        <span class="alt"><code>Why Mining in EVE Online Is Secretly the Best Story in Gaming</code></span>
+        <p class="thumbfix"><b>Thumbnail:</b> one hero shot of a mining laser hitting an asteroid against black
+        space, with 2–3 huge words (<b>“SPACE ZEN”</b> or <b>“THE QUIET GAME”</b>) in the top-left. The subject
+        should read in &lt;1s at feed size; drop any small UI/HUD clutter.</p>
       </div>
     </div>
-  </div>
-</div>
+  </article>
 
-<!-- Card 2 -->
-<div class="card flag">
-  <div class="vhead">
-    <img loading="lazy" src="https://i.ytimg.com/vi/GtXtr7HleTw/hqdefault.jpg" alt="Armored Core VI thumbnail">
-    <div class="vmeta">
-      <div class="vtitle"><span class="rank">2</span>Armored Core VI Is the Best Game FromSoftware Ever Made</div>
+  <!-- Armored Core -->
+  <article class="vid">
+    <div class="thumbwrap"><span class="rank">#2</span>
+      <img loading="lazy" alt="Armored Core VI thumbnail" src="https://i.ytimg.com/vi/GtXtr7HleTw/hqdefault.jpg"></div>
+    <div class="body">
+      <p class="cur">Current title</p>
+      <h3>Armored Core VI Is the Best Game FromSoftware Ever Made</h3>
       <div class="metrics">
-        <span class="pill"><b>1,469</b> views</span>
-        <span class="pill"><b>8.5%</b> like ratio</span>
-        <span class="pill"><b>21</b> comments</span>
-        <span class="pill">~1.8 views/day</span>
-        <span class="pill">815 days old — the debut video</span>
+        <span class="pill">1,478 views</span><span class="pill">1.8 views/day</span>
+        <span class="pill">125 likes</span><span class="pill">21 comments</span>
+        <span class="pill good">9.9% engagement</span>
+        <span class="pill flag">oldest essay · Aug 2024</span>
       </div>
-      <div class="why"><b>Why flagged:</b> A 118-minute flagship-length essay with a strong like ratio, stuck at ~1.5k views because it was the channel&rsquo;s first upload with no algorithmic momentum. The title is already a good thesis; the lever here is a <b>modern thumbnail + a search-friendly comparison hook</b>, plus linking to it from the viral Wolfenstein video.</div>
-      <div class="sugg">
-        <div class="lab">Rewritten title — alternatives</div>
-        <ul>
-          <li><code>FromSoftware's Most Underrated Masterpiece — Armored Core VI</code></li>
-          <li><code>Why Armored Core VI Beats Elden Ring (Fight Me)</code></li>
-          <li><code>Armored Core VI: The Best Game FromSoft Won't Admit They Made</code></li>
-        </ul>
-      </div>
-      <div class="sugg">
-        <div class="lab">Thumbnail change</div>
-        Lead with the <b>AC-621 mech in a dramatic pose</b> (the franchise&rsquo;s instantly-recognizable draw) on a high-contrast Rubicon-red background, with bold overlay <b>&ldquo;BEST FROMSOFT GAME?&rdquo;</b>. Add the channel&rsquo;s wordmark in a fixed corner so it starts building a recognizable brand across the catalog.
+      <p class="why"><b>Why flagged:</b> the channel’s very first essay (2 hours long, 9.9% engagement) is buried by
+      age. The title already makes a claim, but it’s the <em>expected</em> take and doesn’t pick a fight — so it
+      reads as “another positive review.” FromSoft is a massive search term; a sharper, contrarian framing can
+      revive this evergreen.</p>
+      <div class="fix">
+        <div class="h">Rewrite — make the claim contrarian / overlooked</div>
+        <span class="alt"><code>FromSoftware’s Best Game Isn’t a Soulslike — It’s Armored Core VI</code></span>
+        <span class="alt"><code>Everyone Played Elden Ring. They Should Have Played This.</code></span>
+        <span class="alt"><code>The FromSoftware Masterpiece No One Talks About — Armored Core VI</code></span>
+        <p class="thumbfix"><b>Thumbnail:</b> a single mech in dramatic silhouette/backlight, high contrast,
+        with <b>“BETTER THAN ELDEN RING?”</b> as the overlay to manufacture the debate the new title promises.
+        Re-upload at 1280×720 — the current frame is lower-res than the newer essays.</p>
       </div>
     </div>
-  </div>
-</div>
+  </article>
 
-<!-- Card 3 -->
-<div class="card flag">
-  <div class="vhead">
-    <img loading="lazy" src="https://i.ytimg.com/vi/kFptVhHEYPY/hqdefault.jpg" alt="Phantom Liberty Cyberpunk 2077 thumbnail">
-    <div class="vmeta">
-      <div class="vtitle"><span class="rank">3</span>Phantom Liberty Is the Redemption Cyberpunk 2077 Deserved</div>
+  <!-- Pragmata -->
+  <article class="vid">
+    <div class="thumbwrap"><span class="rank">#3</span>
+      <img loading="lazy" alt="Pragmata thumbnail" src="https://i.ytimg.com/vi/C7zyJ_MeMdA/hqdefault.jpg"></div>
+    <div class="body">
+      <p class="cur">Current title</p>
+      <h3>The Dad Game That Replaced Trauma With Tenderness</h3>
       <div class="metrics">
-        <span class="pill"><b>3,842</b> views</span>
-        <span class="pill"><b>5.7%</b> like ratio</span>
-        <span class="pill"><b>38</b> comments</span>
-        <span class="pill">~8.9 views/day</span>
-        <span class="pill">430 days old</span>
+        <span class="pill">1,448 views</span><span class="pill">8.2 views/day</span>
+        <span class="pill">130 likes</span><span class="pill">26 comments</span>
+        <span class="pill good">10.8% engagement — 2nd highest</span>
       </div>
-      <div class="why"><b>Why flagged:</b> Strong engagement (38 comments, 5.7% likes) on an evergreen, high-search-volume topic (Cyberpunk 2077), but views/day are a fraction of the channel&rsquo;s hits. The disaster-to-redemption arc is one of gaming&rsquo;s most clickable stories — the current title states the conclusion but doesn&rsquo;t sell the <i>journey</i>.</div>
-      <div class="sugg">
-        <div class="lab">Rewritten title — alternatives</div>
-        <ul>
-          <li><code>Cyberpunk 2077 Was a Disaster. Phantom Liberty Fixed Everything.</code></li>
-          <li><code>How Cyberpunk 2077 Went From Catastrophe to Masterpiece — Phantom Liberty</code></li>
-          <li><code>The Greatest Comeback in Gaming — Cyberpunk 2077: Phantom Liberty</code></li>
-        </ul>
-      </div>
-      <div class="sugg">
-        <div class="lab">Thumbnail change</div>
-        Use a <b>neon-noir split</b>: a glitched/broken 2020 Night City on one side, clean neon Dogtown with <b>Solomon Reed (Idris Elba)</b> on the other, overlay <b>&ldquo;DISASTER → MASTERPIECE&rdquo;</b>. The before/after visual sells the hook before a word is read.
+      <p class="why"><b>Why flagged:</b> a beautiful, evocative title — but it <b>never names the game (Pragmata,
+      Capcom)</b>. Nobody searching “Pragmata” can find it, and suggested-feed can’t match it to Pragmata viewers.
+      It’s carrying the winning “thematic hook” pattern but throwing away every ounce of searchability.</p>
+      <div class="fix">
+        <div class="h">Rewrite — keep the emotion, add the name</div>
+        <span class="alt"><code>Pragmata Is the “Dad Game” That Replaced Trauma With Tenderness</code></span>
+        <span class="alt"><code>Pragmata Broke the Dad-Game Formula — And It’s Better for It</code></span>
+        <span class="alt"><code>How Pragmata Fixed the Most Overdone Story in Gaming</code></span>
+        <p class="thumbfix"><b>Thumbnail:</b> Hugh + Diana together, faces readable and emotive, with the single
+        word <b>“PRAGMATA”</b> large so the franchise is unmistakable at a glance.</p>
       </div>
     </div>
-  </div>
-</div>
+  </article>
 
-<!-- Card 4 -->
-<div class="card flag">
-  <div class="vhead">
-    <img loading="lazy" src="https://i.ytimg.com/vi/u32rYV8DfuU/hqdefault.jpg" alt="EVE Online video essay thumbnail">
-    <div class="vmeta">
-      <div class="vtitle"><span class="rank">4</span>Zen &amp; The Art Of Deep Space Mining || EVE Online || A Video Essay #eveonline</div>
+  <!-- Phantom Liberty -->
+  <article class="vid">
+    <div class="thumbwrap"><span class="rank">#4</span>
+      <img loading="lazy" alt="Cyberpunk Phantom Liberty thumbnail" src="https://i.ytimg.com/vi/kFptVhHEYPY/hqdefault.jpg"></div>
+    <div class="body">
+      <p class="cur">Current title</p>
+      <h3>Phantom Liberty Is the Redemption Cyberpunk 2077 Deserved</h3>
       <div class="metrics">
-        <span class="pill"><b>552</b> views</span>
-        <span class="pill"><b>8.9%</b> like ratio</span>
-        <span class="pill"><b>16</b> comments</span>
-        <span class="pill">~0.7 views/day</span>
-        <span class="pill">780 days old</span>
+        <span class="pill">3,850 views</span><span class="pill">8.8 views/day</span>
+        <span class="pill">220 likes</span><span class="pill">38 comments</span>
+        <span class="pill good">6.7% engagement</span>
+        <span class="pill flag">huge-search game, under-indexed</span>
       </div>
-      <div class="why"><b>Why flagged:</b> ~9% like ratio = the small audience that found it loved it. The title is a textbook example of what&rsquo;s hurting the catalog: a poetic-but-vague hook, the game name <b>buried behind two <code>||</code> dividers</b>, a redundant &ldquo;A Video Essay&rdquo; suffix, and a trailing hashtag. &ldquo;EVE Online&rdquo; should be the first thing a browser/searcher sees.</div>
-      <div class="sugg">
-        <div class="lab">Rewritten title — alternatives</div>
-        <ul>
-          <li><code>EVE Online: The Most Beautiful, Brutal Game You'll Never Play</code></li>
-          <li><code>Why I Fell in Love With EVE Online — Gaming's Most Punishing Universe</code></li>
-          <li><code>EVE Online Explained: What It's Actually Like Out There</code></li>
-        </ul>
-      </div>
-      <div class="sugg">
-        <div class="lab">Thumbnail change</div>
-        EVE&rsquo;s art is the hook — use a <b>dramatic capital-ship / nebula vista</b>, one short overlay <b>&ldquo;IS IT WORTH IT?&rdquo;</b>, no cluttered text. Avoid the generic in-title &ldquo;video essay&rdquo; framing in the thumbnail too.
+      <p class="why"><b>Why flagged:</b> a 79-minute essay on one of the most-searched games on Earth, stuck at
+      3.9k views. The title is solid but leads with “Phantom Liberty,” the DLC name — it should lead with
+      <em>Cyberpunk 2077</em>, the term everyone actually types. The redemption angle is strong; put the big keyword first.</p>
+      <div class="fix">
+        <div class="h">Rewrite — front-load the high-volume keyword</div>
+        <span class="alt"><code>Cyberpunk 2077 Got the Redemption It Deserved — Phantom Liberty</code></span>
+        <span class="alt"><code>How Cyberpunk 2077 Went From Disaster to Masterpiece</code></span>
+        <span class="alt"><code>Cyberpunk 2077 Is a Masterpiece Now. Here’s What Changed.</code></span>
+        <p class="thumbfix"><b>Thumbnail:</b> Idris-Elba-as-Reed or V in neon Dogtown, high contrast, with a
+        before→after or <b>“FIXED”</b> motif to sell the redemption arc instantly.</p>
       </div>
     </div>
-  </div>
-</div>
+  </article>
 
-<!-- Card 5 -->
-<div class="card flag">
-  <div class="vhead">
-    <img loading="lazy" src="https://i.ytimg.com/vi/TUGBXwYNgjU/hqdefault.jpg" alt="Silent Hill F thumbnail">
-    <div class="vmeta">
-      <div class="vtitle"><span class="rank">5</span>Silent Hill F Is Brave Enough to Not Be Silent Hill 2 || Intermission 03</div>
+  <!-- Silent Hill F -->
+  <article class="vid">
+    <div class="thumbwrap"><span class="rank">#5</span>
+      <img loading="lazy" alt="Silent Hill F thumbnail" src="https://i.ytimg.com/vi/TUGBXwYNgjU/hqdefault.jpg"></div>
+    <div class="body">
+      <p class="cur">Current title</p>
+      <h3>Silent Hill F Is Brave Enough to Not Be Silent Hill 2 || Intermission 03</h3>
       <div class="metrics">
-        <span class="pill"><b>880</b> views</span>
-        <span class="pill"><b>8.0%</b> like ratio</span>
-        <span class="pill"><b>15</b> comments</span>
-        <span class="pill">~2.2 views/day</span>
-        <span class="pill">409 days old</span>
+        <span class="pill">882 views</span><span class="pill">2.1 views/day</span>
+        <span class="pill">70 likes</span><span class="pill">15 comments</span>
+        <span class="pill good">9.6% engagement</span>
+        <span class="pill flag">jargon tax: “Intermission 03”</span>
       </div>
-      <div class="why"><b>Why flagged:</b> The thesis half of the title is excellent and clickable. The problem is the <b>&ldquo;|| Intermission 03&rdquo;</b> suffix — an internal series-numbering convention that means nothing to a new viewer and eats title real estate. Silent Hill is a high-demand search term; this should be doing far more than 880 views.</div>
-      <div class="sugg">
-        <div class="lab">Rewritten title — alternatives</div>
-        <ul>
-          <li><code>Silent Hill F Is Brave Enough to Not Be Silent Hill 2</code></li>
-          <li><code>Why Silent Hill F Had to Abandon Silent Hill 2</code></li>
-          <li><code>Silent Hill F: The Boldest Reinvention the Series Has Ever Attempted</code></li>
-        </ul>
-      </div>
-      <div class="sugg">
-        <div class="lab">Thumbnail change</div>
-        Use the game&rsquo;s signature <b>floral-horror imagery</b> (the red flowers / masked figure) with a stark overlay <b>&ldquo;NOT SILENT HILL 2&rdquo;</b>. Drop any &ldquo;Intermission&rdquo; labelling from the thumbnail — keep series branding to a small consistent corner mark.
+      <p class="why"><b>Why flagged:</b> topical (Silent Hill f is current) and it should be riding the coattails of
+      your 43k-view Silent Hill 2 essay — but <b>“|| Intermission 03”</b> is internal jargon that means nothing to a
+      new viewer and eats clickable title space. The hook underneath is genuinely good.</p>
+      <div class="fix">
+        <div class="h">Rewrite — drop the series jargon, keep the brave/contrarian hook</div>
+        <span class="alt"><code>Silent Hill f Is Brave Enough to Not Be Silent Hill 2</code></span>
+        <span class="alt"><code>Silent Hill f Refuses to Be Silent Hill 2 — And It’s Right To</code></span>
+        <span class="alt"><code>Why Silent Hill f Had to Stop Copying Silent Hill 2</code></span>
+        <p class="thumbfix"><b>Thumbnail:</b> match the visual branding of your Silent Hill 2 hit (same font, same
+        fog/red palette) so the two read as a set and the algorithm links them. One haunting character shot, minimal text.</p>
       </div>
     </div>
-  </div>
-</div>
+  </article>
 
-<!-- Card 6 -->
-<div class="card flag">
-  <div class="vhead">
-    <img loading="lazy" src="https://i.ytimg.com/vi/OREATDoIZqw/hqdefault.jpg" alt="The Games I Loved In 2024 thumbnail">
-    <div class="vmeta">
-      <div class="vtitle"><span class="rank">6</span>The Games I Loved In 2024 || #videoessay #goty #goty2024 #videogames #gameawards</div>
+  <!-- Three Demos -->
+  <article class="vid">
+    <div class="thumbwrap"><span class="rank">#6</span>
+      <img loading="lazy" alt="Three Isolated Demos thumbnail" src="https://i.ytimg.com/vi/mTgG1hJZNBM/hqdefault.jpg"></div>
+    <div class="body">
+      <p class="cur">Current title</p>
+      <h3>From Sci-Fi to Horror: Three Isolated Demos || Intermission 01</h3>
       <div class="metrics">
-        <span class="pill"><b>238</b> views</span>
-        <span class="pill"><b>9.7%</b> like ratio — top on the channel</span>
-        <span class="pill"><b>7</b> comments</span>
-        <span class="pill">~0.3 views/day</span>
-        <span class="pill">708 days old</span>
+        <span class="pill">320 views</span><span class="pill">0.6 views/day</span>
+        <span class="pill good">6.9% engagement</span>
+        <span class="pill flag">no game names in title</span>
       </div>
-      <div class="why"><b>Why flagged:</b> The highest like ratio of any video (9.7%) and the fewest views — the content resonates, the packaging fails hardest. The title is <b>five hashtags dumped into the title bar</b>. Hashtags belong in the description, not the title. It covers Dragon&rsquo;s Dogma 2, STALKER 2, Balatro &amp; Nine Sols — none of which appear in the title.</div>
-      <div class="sugg">
-        <div class="lab">Rewritten title — alternatives</div>
-        <ul>
-          <li><code>My Games of the Year 2024 — Dragon's Dogma 2, STALKER 2, Balatro &amp; More</code></li>
-          <li><code>The Best Games of 2024 (That Actually Mattered)</code></li>
-          <li><code>5 Games That Defined 2024 For Me</code></li>
-        </ul>
-      </div>
-      <div class="sugg">
-        <div class="lab">Thumbnail change</div>
-        A clean <b>2&times;2 collage</b> of the four named games with a big <b>&ldquo;2024&rdquo;</b> and &ldquo;GAMES OF THE YEAR&rdquo; — a recognizable-key-art grid reads instantly and gives four separate franchise hooks for the click.
+      <p class="why"><b>Why flagged:</b> lowest views/day of any essay. The title names <em>no games</em> — but the
+      video covers <b>Stellar Blade, MIO: Memories in Orbit, and Tormented Souls 2</b>, at least one of which
+      (Stellar Blade) is a major search term. “Three Isolated Demos || Intermission 01” is pure internal shorthand.</p>
+      <div class="fix">
+        <div class="h">Rewrite — name the headline game</div>
+        <span class="alt"><code>Stellar Blade, Tormented Souls 2 &amp; MIO: 3 Demos That Shocked Me</code></span>
+        <span class="alt"><code>I Played the Stellar Blade Demo So You Don’t Have To (+2 More)</code></span>
+        <span class="alt"><code>3 Demos, 3 Verdicts: Stellar Blade, Tormented Souls 2, MIO</code></span>
+        <p class="thumbfix"><b>Thumbnail:</b> a clean 3-panel split with each game’s most recognizable character,
+        big legible verdict words (<b>“YES / NO / MAYBE”</b>) — a known high-CTR format for multi-game videos.</p>
       </div>
     </div>
-  </div>
+  </article>
+
 </div>
 
 <!-- 3. TITLE PATTERNS -->
-<h2><span class="n">3</span>Title patterns that correlate with better performance</h2>
-<p>Comparing the channel&rsquo;s best performers (by views/day) against the rest, one formula stands out:</p>
-<div class="note">
-  <p style="font-size:16px"><b>[ Provocative / contrarian thesis ] &nbsp;+&nbsp; [ — or - ] &nbsp;+&nbsp; [ the named game ]</b></p>
-</div>
-<p><b>What the winners do</b> — a bold editorial claim or a second-person hook, a clean em-dash/hyphen separator, and the game named plainly:</p>
-<table>
-  <thead><tr><th>Title</th><th class="num">Views/day</th></tr></thead>
+<h2>3 · Title patterns that win on this channel</h2>
+<p class="sub">Every essay ranked by views/day, read for structure. The split is stark and consistent: <b>a bold,
+opinionated claim up front</b> — ideally contrarian or provocative — then a separator, then the named subject.
+Abstract, hedging, or jargon-laden titles die.</p>
+<table class="pat">
+  <thead><tr><th>Pattern</th><th>Effect</th><th>Real examples from the channel</th></tr></thead>
   <tbody>
-    <tr><td>&ldquo;<b>Killing Nazis Isn&rsquo;t Woke</b> — The History and Politics of the Wolfenstein Trilogy&rdquo;</td><td class="num">2,323</td></tr>
-    <tr><td>&ldquo;<b>You Are The Deep State</b> - Zero Parades for Dead Spies&rdquo;</td><td class="num">158</td></tr>
-    <tr><td>&ldquo;<b>The Best Game I Ever Hated</b> - The Last of Us Part II Critique&rdquo;</td><td class="num">73</td></tr>
-    <tr><td>&ldquo;<b>The Corporation Is the Monster</b> - Alien: Isolation&rsquo;s Real Horror&rdquo;</td><td class="num">52</td></tr>
-    <tr><td>&ldquo;<b>The Guilt of James Sunderland</b> — A Silent Hill 2 Remake Retrospective&rdquo;</td><td class="num">76</td></tr>
+    <tr><td>Provocative / culture-forward claim first</td><td class="tag-win">Strongest</td>
+      <td><code>Killing Nazis Isn’t Woke — …Wolfenstein</code> (2,283/day) · <code>You Are The Deep State – Zero Parades…</code> (148/day)</td></tr>
+    <tr><td>Contrarian paradox hook</td><td class="tag-win">Very strong</td>
+      <td><code>The Best Game I Ever Hated – …Last of Us Part II</code> (72/day) · <code>Metal Eden Is a Banger and You’re Sleeping On It</code> (14/day)</td></tr>
+    <tr><td>Thematic abstraction + <em>named</em> game</td><td class="tag-win">Strong</td>
+      <td><code>The Guilt of James Sunderland || …Silent Hill 2</code> (76/day) · <code>The Corporation Is the Monster – Alien: Isolation</code> (51/day)</td></tr>
+    <tr><td>Authority words (“Complete”, “Definitive”) + number lists</td><td class="tag-win">Helps</td>
+      <td><code>Nine Sols: A Complete Story &amp; Lore Retrospective</code> (52/day) · <code>Five Games I Loved in 2025…</code> (8/day)</td></tr>
+    <tr><td>Abstract / poetic, no stakes, game buried</td><td class="tag-bad">Hurts</td>
+      <td><code>Zen &amp; The Art Of Deep Space Mining || EVE Online</code> (0.7/day)</td></tr>
+    <tr><td>Game name missing entirely</td><td class="tag-bad">Hurts</td>
+      <td><code>The Dad Game That Replaced Trauma…</code> (Pragmata, unnamed) · <code>…Three Isolated Demos</code> (0.6/day)</td></tr>
+    <tr><td>Internal jargon: “Intermission 0X”, “Omnibus Vol.”</td><td class="tag-bad">Hurts</td>
+      <td><code>…|| Intermission 01</code> (0.6/day) · <code>GadgetOnGaming Omnibus Vol. 1</code> (2.2/day)</td></tr>
+    <tr><td>Hashtags stuffed into the visible title</td><td class="tag-bad">Hurts</td>
+      <td><code>The Games I Loved In 2024 || #videoessay #goty #goty2024…</code> (0.3/day)</td></tr>
   </tbody>
 </table>
-<p><b>What the laggards do</b> — bury or omit the game name, stack <code>||</code> dividers, append a redundant &ldquo;A Video Essay&rdquo;, or jam hashtags into the title:</p>
-<table>
-  <thead><tr><th>Title</th><th class="num">Views/day</th></tr></thead>
-  <tbody>
-    <tr><td>&ldquo;Zen &amp; The Art Of Deep Space Mining <b>|| EVE Online || A Video Essay #eveonline</b>&rdquo;</td><td class="num">0.7</td></tr>
-    <tr><td>&ldquo;The Games I Loved In 2024 <b>|| #videoessay #goty #goty2024 #videogames #gameawards</b>&rdquo;</td><td class="num">0.3</td></tr>
-    <tr><td>&ldquo;<b>The Dad Game</b> That Replaced Trauma With Tenderness&rdquo; <span class="muted small">(no game named — it&rsquo;s Pragmata)</span></td><td class="num">8.4</td></tr>
-    <tr><td>&ldquo;The Nine Sols script is DONE. FINALLY DONE <b>#gaming #youtube</b>&rdquo; <span class="muted small">(status post)</span></td><td class="num">0.8</td></tr>
-  </tbody>
-</table>
-<div class="note caveat">
-  <b>Concrete rules for the next title:</b>
-  <ul style="margin:6px 0 0">
-    <li>Open with a strong, debatable <b>thesis</b> (&ldquo;X Is the Monster&rdquo;, &ldquo;The Best Game I Ever Hated&rdquo;) — not a description.</li>
-    <li>Always include the <b>game&rsquo;s exact name</b>, ideally in the first half.</li>
-    <li>Use one <b>— / -</b> separator. Never stack <code>||</code> or add &ldquo;A Video Essay&rdquo;.</li>
-    <li>Put hashtags and series labels (&ldquo;Intermission 0X&rdquo;) in the <b>description</b>, not the title.</li>
-  </ul>
-</div>
+<div class="note"><b>Rule of thumb for every upload:</b> <b>Claim or question first → separator → named game.</b>
+Put the searchable game term in the title, cut “Intermission 0X”/“Vol.” from the visible title (keep it in the
+description), and never paste hashtags into the title field.</div>
 
 <!-- 4. THUMBNAIL PATTERNS -->
-<h2><span class="n">4</span>Thumbnail patterns — top performers vs underperformers</h2>
-<div class="note caveat">
-  <b>Method note:</b> This sandbox has no network access to YouTube&rsquo;s image CDN, so a fresh pixel-level inspection (contrast, face expression, text legibility) was <b>not</b> possible this run. The thumbnails below are embedded <b>live from YouTube</b> and render normally in your browser — compare them with your own eye. The guidance is grounded in format, subject and the metric patterns above, and is labelled as hypothesis, not a verified visual grade. (A one-time network allow-list of <code>i.ytimg.com</code> would let a future run grade them properly — see the caveat at the bottom.)</div>
+<h2>4 · Thumbnail patterns — top performers vs under-discovered</h2>
+<div class="note caveat"><b>Method note:</b> this sandbox can’t reach YouTube’s image CDN, so a true
+pixel-level read (measured contrast, face detection, text legibility) was <b>not possible this run</b>. The images
+below are embedded live from YouTube and render for you in-browser; the read beneath them is a structural
+hypothesis grounded in format, subject and metrics — not a verified visual grade. Allow-listing
+<code>i.ytimg.com</code> (or starting this routine with “Run now” and approving the access request) will unlock a
+real visual grade next week.</div>
+
 <div class="cmp">
-  <div class="col">
-    <h3 style="color:var(--good)">Top performers</h3>
-    <div class="thumbrow">
-      <div class="tb good-b"><img loading="lazy" src="https://i.ytimg.com/vi/7A9cQ86pQXM/hqdefault.jpg" alt=""><div class="cap"><b>Wolfenstein</b> · 2,323 v/day</div></div>
-      <div class="tb good-b"><img loading="lazy" src="https://i.ytimg.com/vi/h1XZ_TVoEnc/hqdefault.jpg" alt=""><div class="cap"><b>Zero Parades</b> · 158 v/day</div></div>
-      <div class="tb good-b"><img loading="lazy" src="https://i.ytimg.com/vi/wT8qpvRVYrk/hqdefault.jpg" alt=""><div class="cap"><b>Silent Hill 2 (Guilt of James Sunderland)</b> · 76 v/day</div></div>
-      <div class="tb good-b"><img loading="lazy" src="https://i.ytimg.com/vi/Wb0nMaO5La0/hqdefault.jpg" alt=""><div class="cap"><b>The Last of Us Part II</b> · 73 v/day</div></div>
-      <div class="tb good-b"><img loading="lazy" src="https://i.ytimg.com/vi/W8Mp8iQoFBM/hqdefault.jpg" alt=""><div class="cap"><b>Alien: Isolation</b> · 52 v/day</div></div>
-      <div class="tb good-b"><img loading="lazy" src="https://i.ytimg.com/vi/WwT6U3lfi-k/hqdefault.jpg" alt=""><div class="cap"><b>Nine Sols</b> · 52 v/day</div></div>
+  <div>
+    <h4 class="w">▲ Working — high views/day</h4>
+    <div class="grid-th">
+      <div class="th"><img loading="lazy" alt="Wolfenstein" src="https://i.ytimg.com/vi/7A9cQ86pQXM/hqdefault.jpg">
+        <div class="cap"><b>Wolfenstein / “Killing Nazis”</b><span class="m">547,547 views · 2,283/day</span></div></div>
+      <div class="th"><img loading="lazy" alt="Silent Hill 2" src="https://i.ytimg.com/vi/wT8qpvRVYrk/hqdefault.jpg">
+        <div class="cap"><b>Silent Hill 2</b><span class="m">43,749 views · 76/day</span></div></div>
+      <div class="th"><img loading="lazy" alt="The Last of Us Part II" src="https://i.ytimg.com/vi/Wb0nMaO5La0/hqdefault.jpg">
+        <div class="cap"><b>The Last of Us Part II</b><span class="m">38,647 views · 72/day</span></div></div>
+      <div class="th"><img loading="lazy" alt="Alien Isolation" src="https://i.ytimg.com/vi/W8Mp8iQoFBM/hqdefault.jpg">
+        <div class="cap"><b>Alien: Isolation</b><span class="m">7,389 views · 51/day</span></div></div>
     </div>
   </div>
-  <div class="col">
-    <h3 style="color:var(--bad)">Underperformers</h3>
-    <div class="thumbrow">
-      <div class="tb bad-b"><img loading="lazy" src="https://i.ytimg.com/vi/C7zyJ_MeMdA/hqdefault.jpg" alt=""><div class="cap"><b>Pragmata (&ldquo;Dad Game&rdquo;)</b> · 8.4 v/day</div></div>
-      <div class="tb bad-b"><img loading="lazy" src="https://i.ytimg.com/vi/GtXtr7HleTw/hqdefault.jpg" alt=""><div class="cap"><b>Armored Core VI</b> · 1.8 v/day</div></div>
-      <div class="tb bad-b"><img loading="lazy" src="https://i.ytimg.com/vi/kFptVhHEYPY/hqdefault.jpg" alt=""><div class="cap"><b>Phantom Liberty</b> · 8.9 v/day</div></div>
-      <div class="tb bad-b"><img loading="lazy" src="https://i.ytimg.com/vi/u32rYV8DfuU/hqdefault.jpg" alt=""><div class="cap"><b>EVE Online</b> · 0.7 v/day</div></div>
-      <div class="tb bad-b"><img loading="lazy" src="https://i.ytimg.com/vi/TUGBXwYNgjU/hqdefault.jpg" alt=""><div class="cap"><b>Silent Hill F</b> · 2.2 v/day</div></div>
-      <div class="tb bad-b"><img loading="lazy" src="https://i.ytimg.com/vi/OREATDoIZqw/hqdefault.jpg" alt=""><div class="cap"><b>Games of 2024</b> · 0.3 v/day</div></div>
+  <div>
+    <h4 class="l">▼ Under-discovered — low views/day</h4>
+    <div class="grid-th">
+      <div class="th"><img loading="lazy" alt="EVE Online" src="https://i.ytimg.com/vi/u32rYV8DfuU/hqdefault.jpg">
+        <div class="cap"><b>EVE Online</b><span class="m">555 views · 0.7/day · 11.7% eng</span></div></div>
+      <div class="th"><img loading="lazy" alt="Armored Core VI" src="https://i.ytimg.com/vi/GtXtr7HleTw/hqdefault.jpg">
+        <div class="cap"><b>Armored Core VI</b><span class="m">1,478 views · 1.8/day · 9.9% eng</span></div></div>
+      <div class="th"><img loading="lazy" alt="Three Demos" src="https://i.ytimg.com/vi/mTgG1hJZNBM/hqdefault.jpg">
+        <div class="cap"><b>Three Isolated Demos</b><span class="m">320 views · 0.6/day</span></div></div>
+      <div class="th"><img loading="lazy" alt="Silent Hill F" src="https://i.ytimg.com/vi/TUGBXwYNgjU/hqdefault.jpg">
+        <div class="cap"><b>Silent Hill f</b><span class="m">882 views · 2.1/day</span></div></div>
     </div>
   </div>
 </div>
-<p><b>Working hypotheses to test</b> (confirm against the images above):</p>
-<ul>
-  <li><b>One recognizable hero subject beats a busy scene.</b> The hits center on a single iconic character/subject (James Sunderland, the Xenomorph, a Wolfenstein B.J. image). Give each refresh one dominant, franchise-recognizable focal point.</li>
-  <li><b>Consistent branding is missing.</b> There&rsquo;s no repeated wordmark, color band or face placement tying the catalog together — add a fixed corner logo + a 2-color accent system so a browsing viewer recognizes a GoG thumbnail at a glance.</li>
-  <li><b>Short, large, high-contrast text.</b> Match the thumbnail overlay to the title&rsquo;s thesis in &le;3 words (&ldquo;DISASTER → MASTERPIECE&rdquo;, &ldquo;NOT SILENT HILL 2&rdquo;). Avoid long sentences or in-image hashtags.</li>
-  <li><b>Name/show the game.</b> Where the title currently hides the game (Pragmata), the thumbnail must carry the logo or unmistakable key art.</li>
-</ul>
+<div class="note"><b>Hypotheses to test (and confirm with a real visual grade next run):</b>
+<b>(1) Single, instantly-recognizable subject.</b> The winners all cover one iconic franchise (Silent Hill 2,
+TLOU II, Wolfenstein, Alien) whose key art/character reads in a fraction of a second. Multi-subject or abstract
+videos (Three Demos, EVE’s empty space) give the eye nothing to lock onto. <b>(2) Consistent branding.</b>
+Build a repeatable template — same title font, same placement, same 2–4 word overlay — so a fan recognizes a
+GadgetOnGaming essay at a glance and the algorithm clusters them. <b>(3) Legibility at feed size.</b> Fewer, bigger
+words; faces large and expressive; cut HUD/UI clutter. Make the under-discovered thumbnails match the visual
+confidence of the Wolfenstein and Silent Hill 2 frames.</div>
 
 <!-- 5. ACTIONS -->
-<h2><span class="n">5</span>Action items for this week</h2>
+<h2>5 · Do this week</h2>
 <ol class="actions">
-  <li><span class="pri">Priority 1 · highest ROI</span><br>
-    <b>Refresh the top 3 flagged videos&rsquo; titles + thumbnails: Pragmata, Phantom Liberty, Armored Core VI.</b>
-    These have the best engagement-to-views gap and ready-made search demand. Start with <b>Pragmata</b> — adding the game name to the title alone should unlock search traffic it currently gets none of.</li>
-  <li><span class="pri">Priority 2 · 30-minute catalog hygiene pass</span><br>
-    <b>Clean every essay title: delete <code>|| A Video Essay</code>, <code>|| Intermission 0X</code>, and in-title hashtags</b> (EVE Online, Games of 2024, Silent Hill F first). Move hashtags/series labels to the description. Zero re-editing required — pure metadata wins.</li>
-  <li><span class="pri">Priority 3 · convert the viral audience</span><br>
-    <b>Capitalize on the 540k Wolfenstein viewers.</b> Add an end-screen + pinned-comment + playlist steering them to AC6, TLOU2 and Alien: Isolation. With 540k views but only 9.5k subs, the conversion funnel is wide open — a single &ldquo;if you liked this essay, watch these&rdquo; playlist is the cheapest growth lever available.</li>
-  <li><span class="pri">Priority 4 · stop diluting the feed</span><br>
-    <b>Move low-value status Shorts off the main uploads</b> (&ldquo;script is done&rdquo;, &ldquo;coming this week&rdquo;, &ldquo;IYKYK&rdquo; — all 0.1–0.9 views/day). Post updates to the Community tab instead so the main grid reads as a premium long-form essay channel.</li>
-  <li><span class="pri">Priority 5 · cadence</span><br>
-    <b>Commit to a predictable long-form cadence</b> (one major essay every 3–4 weeks). The data shows hits arrive in isolated bursts with long gaps (e.g. 63 days before Zero Parades); the viral Wolfenstein wasn&rsquo;t followed by a major essay for ~3 months, leaving momentum on the table.</li>
+  <li class="p1"><b>Refresh EVE Online + Armored Core VI first</b> — title and thumbnail both.
+    They have the widest gap between love (9.9–11.7% engagement) and reach (&lt;2 views/day). Use the rewrites in §2.
+    <span class="meta">Highest leverage: proven-good content, pure discovery ceiling.</span></li>
+  <li class="p1"><b>Add the game name to “The Dad Game…” (Pragmata) and “Three Isolated Demos” (Stellar Blade).</b>
+    These two are invisible to search purely because the searchable term isn’t in the title. Fastest possible win —
+    a title edit, no new art required.
+    <span class="meta">Zero-cost edits; expect search/suggested impressions to start within days.</span></li>
+  <li class="p2"><b>Strip “Intermission 0X” and hashtags out of every visible title</b> across the back catalogue
+    (move them to the description). They consume clickable real estate and signal nothing to a new viewer.
+    <span class="meta">One pass over 35 titles; standardize going forward.</span></li>
+  <li><b>Bank the Wolfenstein lesson for the next upload.</b> The breakout worked because it took a contentious,
+    culture-and-history angle on a franchise. Make the next essay a similarly debate-worthy, claim-first topic —
+    and front-load the recognizable game/franchise in both title and thumbnail.
+    <span class="meta">Don’t chase the exact topic; chase the structure that made it travel.</span></li>
+  <li><b>Decide what the #hashtag Shorts are for.</b> The 15 short update posts pull a median 550 views at 1.8%
+    engagement — they’re not growing the channel. Either stop making them, or repurpose each as a deliberate funnel
+    that ends on a card linking to the relevant essay.
+    <span class="meta">Reclaims production time for the essays that actually perform.</span></li>
 </ol>
 
 <!-- 6. CAVEAT -->
-<h2><span class="n">6</span>Caveat on this analysis</h2>
-<div class="note caveat">
-  <p>This report is built <b>only on public metrics</b> available from the YouTube Data API v3: view count, like count, comment count, titles, tags, publish dates and durations. It has <b>no access</b> to the channel owner&rsquo;s private analytics — <b>click-through rate (CTR), impressions, average view duration or audience retention.</b></p>
-  <p>Because of that, every &ldquo;why this works&rdquo; claim here — especially the title and thumbnail recommendations — is an <b>informed hypothesis, not a certainty.</b> &ldquo;Views/day&rdquo; is used as an age-normalized proxy for performance, and a high like-ratio-to-views signal is used to infer &ldquo;good content, weak discovery&rdquo; — but only true CTR and retention data can confirm whether the title/thumbnail or the content itself is the lever.</p>
-  <p>Connecting a <b>YouTube Analytics OAuth</b> source would sharpen this dramatically: it would let future reports rank refresh candidates by actual CTR and impressions, measure whether a title change moved the needle, and spot retention cliffs inside videos. If that becomes available, wire it in.</p>
-  <p class="small" style="color:var(--dim)">Also note: this run could not download thumbnail image files (the sandbox blocks YouTube&rsquo;s image CDN), so thumbnails are embedded live and the visual critique is format/subject-based rather than a pixel-level grade. A one-time allow-list of <code>i.ytimg.com</code> in the environment&rsquo;s network settings would enable a true visual grade next week.</p>
+<div class="note caveat" style="margin-top:28px">
+  <b>Read this before acting.</b> This analysis uses <b>public metrics only</b> — view count, likes, comments,
+  titles, tags, durations and publish dates from the YouTube Data API. It has <b>no access to CTR, impressions,
+  average view duration or audience retention</b>, which are the metrics that would <em>prove</em> whether a title
+  or thumbnail is the bottleneck. So every performance-driver claim here (“the thumbnail is losing the click”, “this
+  title forfeits search”) is an <b>informed hypothesis, not a certainty</b>. Treat the §2 rewrites as A/B experiments:
+  change one thing, watch the numbers for 2–3 weeks, keep what wins. Connecting <b>YouTube Analytics via OAuth</b>
+  would sharpen this report dramatically — real CTR and retention would turn these hypotheses into measured diagnoses
+  and let us rank refreshes by actual impression-starvation rather than inferred signal.
 </div>
 
 <footer>
-  Generated automatically from the public YouTube Data API v3 · Gadget On Gaming (UCRwxpAEGh5SfAxju7j5p_pA) · Report regenerated weekly; the timestamp near the top is the only record of this version.
+  Gadget On Gaming weekly performance report · generated 2026-11-23 07:12 UTC from the public YouTube Data API v3 ·
+  35 videos analyzed · normalized on views-per-day-since-publish · thumbnails embedded live from YouTube.
+  This page is fully regenerated and overwritten every run — the timestamp above is the only record of this version.
 </footer>
 
 </div>
