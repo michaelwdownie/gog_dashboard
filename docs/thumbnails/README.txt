@@ -1,4 +1,4 @@
-Thumbnail images — why this folder holds no .jpg files (run 2026-11-23)
+Thumbnail images — why this folder holds no .jpg files (run 2026-11-30)
 ======================================================================
 
 This sandbox has NO network egress to YouTube's image CDNs. Re-verified THIS
@@ -8,10 +8,9 @@ egress policy). Only www.googleapis.com (YouTube Data API v3) is reachable,
 which is how all metrics were fetched.
 
 This run also PROPOSED a fix automatically: an update_environment request to
-allow-list i.ytimg.com + img.youtube.com on the Default environment. Because
-this is an unattended scheduled run with nobody present to approve, the request
-was refused and nothing changed. It has now been attempted; approval is the
-only remaining step.
+allow-list i.ytimg.com on the Default environment. Because this is an
+unattended scheduled run with nobody present to approve, the request was
+refused and nothing changed. Approval is the only remaining step.
 
 Consequence: thumbnail image files could NOT be downloaded to disk this run, so
 a fresh pixel-level inspection (contrast, face expression, text legibility,
